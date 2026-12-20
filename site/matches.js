@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-20T22:47:05+08:00",
+  "updatedAt": "2026-12-21T03:15:02+08:00",
   "matches": [
     {
       "id": "120000584126",
@@ -329,72 +329,6 @@ window.matchSnapshot = {
       "highlights": {
         "id": "970338653",
         "duration": "03:44"
-      }
-    },
-    {
-      "id": "120000584143",
-      "season": "2026/2027",
-      "round": 14,
-      "kickoff": "2026-12-07T00:30+08:00",
-      "home": {
-        "name": "托特纳姆热刺",
-        "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/25/160000040154104eae8a.png"
-      },
-      "away": {
-        "name": "阿森纳",
-        "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040152104d3695.png"
-      },
-      "replay": {
-        "id": "970153721",
-        "duration": "02:50:15"
-      },
-      "highlights": {
-        "id": "970153745",
-        "duration": "05:03"
-      }
-    },
-    {
-      "id": "120000584148",
-      "season": "2026/2027",
-      "round": 14,
-      "kickoff": "2026-12-06T22:00+08:00",
-      "home": {
-        "name": "埃弗顿",
-        "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040159104a2baa.png"
-      },
-      "away": {
-        "name": "富勒姆",
-        "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/6/16/160000044877104b5fe9.png"
-      },
-      "replay": {
-        "id": "970149280",
-        "duration": "01:56:52"
-      },
-      "highlights": {
-        "id": "970149218",
-        "duration": "04:51"
-      }
-    },
-    {
-      "id": "120000584145",
-      "season": "2026/2027",
-      "round": 14,
-      "kickoff": "2026-12-06T22:00+08:00",
-      "home": {
-        "name": "纽卡斯尔联",
-        "crest": "https://img.cmvideo.cn/sports/uploadImages/2026/11/22/160000040162104dbd1f.png"
-      },
-      "away": {
-        "name": "桑德兰",
-        "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/9/16000005943210482e59.png"
-      },
-      "replay": {
-        "id": "970149193",
-        "duration": "02:02:33"
-      },
-      "highlights": {
-        "id": "970149119",
-        "duration": "06:37"
       }
     }
   ]
