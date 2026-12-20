@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f5">
+    <title>次日看球</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./matches.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="./"><img src="./icon.svg" width="34" height="34" alt="">次日看球</a>
+        <details class="spoiler">
+          <summary>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            防剧透
+          </summary>
+          <div class="spoiler-popover">本站隐藏比分、赛果和视频封面。咪咕播放页可能显示赛果，网页版可在右上角设置中开启「比分勿扰」。播放及会员权限由咪咕提供。</div>
+        </details>
+      </div>
+    </header>
+
+    <main class="shell" id="main">
+      <div class="page-heading">
+        <div>
+          <p class="league-label">英格兰超级联赛</p>
+          <h1>比赛回看</h1>
+        </div>
+        <div class="filters" id="filters" hidden>
+          <label class="search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input type="search" id="teams" placeholder="搜索球队" aria-label="搜索球队" autocomplete="off">
+          </label>
+          <label class="round">
+            <select aria-label="选择轮次" id="round"></select>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+        </div>
+      </div>
+
+      <p id="status" class="empty" role="status" hidden></p>
+      <div id="featured"></div>
+      <div id="matches"></div>
+      <noscript><p class="empty">请启用 JavaScript 查看比赛。</p></noscript>
+    </main>
+
+    <footer class="shell site-footer">
+      <div class="footer-data"><span>来源：咪咕视频</span><span id="updated"></span></div>
+      <div class="footer-data"><span>北京时间</span><span>每 30 分钟检查</span></div>
+    </footer>
+
+    <template id="action-template">
+      <div class="actions">
+        <a class="action action-replay">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path class="play" d="M8 5.5v13l11-6.5Z"/></svg>
+          <span>全场回放</span>
+        </a>
+        <a class="action action-highlights">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></svg>
+          <span>全场集锦</span>
+        </a>
+        <span class="pending" hidden></span>
+      </div>
+    </template>
+
+    <template id="team-template">
+      <span class="team"><img alt="" width="38" height="38"><span></span></span>
+    </template>
+  </body>
+</html>

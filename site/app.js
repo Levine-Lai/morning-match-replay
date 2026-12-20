@@ -1,0 +1,180 @@
+"use strict";
+
+const snapshot = window.matchSnapshot;
+const featured = document.querySelector("#featured");
+const matchList = document.querySelector("#matches");
+const status = document.querySelector("#status");
+const filter = document.querySelector("#teams");
+const rounds = document.querySelector("#round");
+const controls = document.querySelector("#filters");
+const actionsTemplate = document.querySelector("#action-template");
+const teamTemplate = document.querySelector("#team-template");
+const beijing = { timeZone: "Asia/Shanghai" };
+const shortDate = new Intl.DateTimeFormat("zh-CN", { ...beijing, month: "long", day: "numeric" });
+const clock = new Intl.DateTimeFormat("zh-CN", { ...beijing, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const updateTime = new Intl.DateTimeFormat("zh-CN", { ...beijing, month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const kickoffOptions = { ...beijing, month: "long", day: "numeric", weekday: "short" };
+const aliases = {
+  "托特纳姆热刺": "热刺 Tottenham Spurs",
+  "曼城": "曼彻斯特城 Manchester City",
+  "曼联": "曼彻斯特联 Manchester United",
+  "利物浦": "Liverpool",
+  "阿森纳": "枪手 Arsenal",
+  "布伦特福德": "Brentford",
+  "纽卡斯尔联": "纽卡 Newcastle",
+  "利兹联": "Leeds",
+  "富勒姆": "Fulham",
+  "伯恩茅斯": "Bournemouth",
+  "考文垂": "Coventry",
+  "赫尔城": "Hull",
+};
+
+function node(tag, className, text) {
+  const element = document.createElement(tag);
+  element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+function teamBadge(team) {
+  const badge = teamTemplate.content.firstElementChild.cloneNode(true);
+  const image = badge.querySelector("img");
+  badge.querySelector("span").textContent = team.name;
+  const hideBadge = () => {
+    image.hidden = true;
+    badge.classList.add("no-badge");
+  };
+  if (team.crest) {
+    image.addEventListener("error", hideBadge, { once: true });
+    image.src = team.crest;
+  } else {
+    hideBadge();
+  }
+  return badge;
+}
+
+function miguLink(match, video) {
+  const url = new URL(`/p/live/${match.id}`, "https://www.miguvideo.com");
+  url.searchParams.set("cid", video.id);
+  return url;
+}
+
+function actions(match) {
+  const group = actionsTemplate.content.firstElementChild.cloneNode(true);
+  for (const [kind, video] of Object.entries({ replay: match.replay, highlights: match.highlights })) {
+    const button = group.querySelector(`.action-${kind}`);
+    if (!video) {
+      button.remove();
+      continue;
+    }
+    button.href = miguLink(match, video);
+    button.target = "_blank";
+    button.rel = "noopener noreferrer";
+    const label = `${match.home.name} 对 ${match.away.name} ${button.textContent.trim()}`;
+    button.setAttribute("aria-label", `${label}，在新标签页打开咪咕`);
+    if (video.duration) button.title = `${video.duration} · 咪咕视频`;
+  }
+  const missing = match.replay ? (match.highlights ? "" : "集锦暂未找到") : (match.highlights ? "回放暂未找到" : "暂无回放或集锦");
+  if (missing) {
+    const note = group.querySelector(".pending");
+    note.textContent = missing;
+    note.hidden = false;
+  }
+  return group;
+}
+
+function hero(match) {
+  const article = node("article", "hero");
+  const copy = node("div", "hero-copy");
+  const date = new Date(match.kickoff);
+  const time = node("time", "hero-time", `${shortDate.format(date)} · ${clock.format(date)}`);
+  time.dateTime = match.kickoff;
+  const title = node("h2", "hero-title");
+  title.append(node("span", "", match.home.name), node("span", "versus", "vs"), node("span", "", match.away.name));
+  copy.append(time, title, actions(match));
+  const pitch = node("div", "pitch");
+  pitch.setAttribute("aria-hidden", "true");
+  pitch.append(teamBadge(match.home), node("span", "versus", "vs"), teamBadge(match.away));
+  article.append(copy, pitch);
+  return article;
+}
+
+function fixture(match) {
+  const line = node("li", "game-row");
+  const kickoff = node("time", "kickoff", clock.format(new Date(match.kickoff)));
+  kickoff.dateTime = match.kickoff;
+  const pairing = node("div", "pairing");
+  pairing.append(teamBadge(match.home), node("span", "versus", "vs"), teamBadge(match.away));
+  line.append(kickoff, pairing, actions(match));
+  return line;
+}
+
+function dateGroups(matches) {
+  const fragment = document.createDocumentFragment();
+  const format = new Intl.DateTimeFormat("zh-CN", kickoffOptions);
+  const days = new Map();
+  for (const match of matches) {
+    const date = match.kickoff.slice(0, 10);
+    if (!days.has(date)) days.set(date, []);
+    days.get(date).push(match);
+  }
+  for (const games of days.values()) {
+    const group = node("div", "date-group");
+    const title = node("h3", "date-title", format.format(new Date(games[0].kickoff)));
+    const list = node("ul", "game-list");
+    list.append(...games.map(fixture));
+    group.append(title, list);
+    fragment.append(group);
+  }
+  return fragment;
+}
+
+function searchable(match) {
+  return [match.home.name, match.away.name, aliases[match.home.name], aliases[match.away.name]].join(" ").toLowerCase();
+}
+
+function roundKey(match) {
+  return `${match.season}-${match.round}`;
+}
+
+function show(matches) {
+  const query = filter.value.trim().toLowerCase();
+  const filtered = matches.filter(match => roundKey(match) === rounds.value && searchable(match).includes(query));
+  const spotlight = query ? null : filtered.shift();
+  featured.replaceChildren(...(spotlight ? [hero(spotlight)] : []));
+  matchList.replaceChildren();
+  status.hidden = Boolean(spotlight || filtered.length);
+  status.textContent = status.hidden ? "" : "没有找到符合条件的比赛。";
+  if (filtered.length) {
+    const section = node("section", "fixtures");
+    section.append(node("h2", "section-title", query ? "搜索结果" : "本轮其他比赛"), dateGroups(filtered));
+    matchList.append(section);
+  }
+}
+
+function initialize() {
+  if (!snapshot || !Array.isArray(snapshot.matches)) {
+    status.textContent = "暂时无法加载比赛，请刷新页面重试。";
+    status.hidden = false;
+    return;
+  }
+  document.querySelector("#updated").textContent = `数据更新 ${updateTime.format(new Date(snapshot.updatedAt))}`;
+  if (!snapshot.matches.length) {
+    status.textContent = "近期暂无已经结束的比赛。";
+    status.hidden = false;
+    return;
+  }
+  const crossesSeason = new Set(snapshot.matches.map(match => match.season)).size > 1;
+  const keys = new Map(snapshot.matches.map(match => [roundKey(match), match]));
+  for (const [key, match] of keys) {
+    const label = `${crossesSeason ? match.season + " " : ""}第 ${match.round} 轮`;
+    rounds.add(new Option(label, key));
+  }
+  controls.hidden = false;
+  const render = () => show(snapshot.matches);
+  filter.addEventListener("input", render);
+  rounds.addEventListener("change", render);
+  render();
+}
+
+initialize();
