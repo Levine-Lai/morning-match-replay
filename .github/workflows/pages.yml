@@ -21,6 +21,8 @@ jobs:
       publish: ${{ steps.snapshot.outputs.publish }}
     steps:
       - uses: actions/checkout@v6
+      - name: Verify fixture refresh
+        run: python3 -B -m unittest discover -s scripts
       - name: Refresh fixture snapshot
         id: snapshot
         env:
@@ -40,6 +42,12 @@ jobs:
             echo "publish=true" >> "$GITHUB_OUTPUT"
           elif [ "$EVENT" = workflow_dispatch ]; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            snapshot_url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/matches.js"
+            if ! curl --fail --silent --show-error --location --max-time 15 "$snapshot_url" -o "$RUNNER_TEMP/published-matches.js" ||
+               ! cmp -s site/matches.js "$RUNNER_TEMP/published-matches.js"; then
+              echo "publish=true" >> "$GITHUB_OUTPUT"
+            fi
           fi
       - name: Upload website
         if: steps.snapshot.outputs.publish == 'true'
