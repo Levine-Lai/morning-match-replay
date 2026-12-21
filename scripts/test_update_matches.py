@@ -48,7 +48,7 @@ class RefreshTests(unittest.TestCase):
             videos = reviews[match_id]
             if isinstance(videos, Exception):
                 raise videos
-            return {"replayList": videos}
+            return videos if isinstance(videos, dict) else {"replayList": videos}
 
         with patch.object(updater, "schedule", side_effect=source), patch.object(updater, "fetch", side_effect=review) as fetch:
             updater.update(now, full_season=full_season)
@@ -59,8 +59,8 @@ class RefreshTests(unittest.TestCase):
         for status, now in (("0", self.kickoff - timedelta(minutes=1)), ("1", self.end + timedelta(minutes=1))):
             with self.subTest(status=status):
                 self.fixture["matchStatus"] = status
-                matches, calls = self.refresh(now, [self.fixture], {})
-                self.assertEqual(calls, 0)
+                matches, calls = self.refresh(now, [self.fixture], {match_id: []})
+                self.assertEqual(calls, int(status == "1"))
                 self.assertEqual([match["completed"] for match in matches], [False])
 
         self.fixture["matchStatus"] = "2"
@@ -82,6 +82,32 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(matches[0]["replay"]["id"], "456")
         self.assertEqual(matches[0]["home"], {"name": "阿森纳", "crest": ""})
         self.assertNotIn("score", updater.OUTPUT.read_text(encoding="utf-8"))
+
+    def test_delayed_schedule_uses_matching_finished_review_and_retries_for_replay(self):
+        match_id = self.fixture["mgdbId"]
+        now = self.end + timedelta(hours=1)
+        highlight = {"pID": "123", "name": "全场集锦", "duration": "07:05"}
+        review = {"matchStartTime": self.fixture["matchStartTime"], "replayList": [highlight]}
+        for bad_review in (
+            {**review, "matchStartTime": 0, "endTime": self.fixture["endTime"]},
+            {**review, "endTime": int((now + timedelta(minutes=1)).timestamp() * 1000)},
+            {**review, "endTime": self.fixture["endTime"], "replayList": []},
+        ):
+            with self.subTest(review=bad_review):
+                matches, _ = self.refresh(now, [self.fixture], {match_id: bad_review})
+                self.assertFalse(matches[0]["completed"])
+                self.assertIsNone(matches[0]["highlights"])
+
+        review["endTime"] = self.fixture["endTime"]
+        matches, _ = self.refresh(now, [self.fixture], {match_id: review})
+        self.assertTrue(matches[0]["completed"])
+        self.assertEqual(matches[0]["highlights"]["id"], "123")
+
+        replay = {"pID": "456", "name": "全场回放", "duration": "02:07:24"}
+        review["replayList"] = [replay]
+        matches, _ = self.refresh(now + timedelta(minutes=15), [self.fixture], {match_id: review})
+        self.assertEqual(matches[0]["replay"]["id"], "456")
+        self.assertEqual(matches[0]["highlights"]["id"], "123")
 
     def test_unavailable_review_and_history_keep_other_links_publishable(self):
         match_id = self.fixture["mgdbId"]

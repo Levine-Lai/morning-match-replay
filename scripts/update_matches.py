@@ -73,27 +73,44 @@ def clean_video(video):
 
 def clean_match(match, previous, now, recheck_missing):
     match_id = identifier(match["mgdbId"])
-    start = datetime.fromtimestamp(match["matchStartTime"] / 1000, BEIJING)
+    kickoff = match["matchStartTime"]
+    start = datetime.fromtimestamp(kickoff / 1000, BEIJING)
     round_number = int(match["roundId"])
     season = match["seasonName"]
     teams = sorted(match["confrontTeams"], key=lambda team: str(team["isHome"]), reverse=True)
     if not (1 <= round_number <= 38 and SEASON.fullmatch(season)):
         raise ValueError("Unexpected Premier League season or round")
     end = match.get("endTime") or 0
-    completed = str(match.get("matchStatus")) == "2" and 0 < end <= now.timestamp() * 1000
-    if previous and previous.get("completed", True) and not completed:
+    now_ms = now.timestamp() * 1000
+    reported_finished = str(match.get("matchStatus")) == "2" and 0 < end <= now_ms
+    previously_finished = previous.get("completed", bool(previous))
+    check_delayed_schedule = not reported_finished and timedelta(minutes=90) <= now - start <= timedelta(days=2)
+    if previously_finished and not reported_finished and not check_delayed_schedule:
         return previous
+    completed = reported_finished or previously_finished
     replay = previous.get("replay")
     highlights = previous.get("highlights")
     recently_completed = end > (now - timedelta(days=14)).timestamp() * 1000
     needs_video_check = (
-        not previous.get("completed", bool(previous))
+        not previously_finished
         or recently_completed
         or recheck_missing and not (replay and highlights)
     )
-    if completed and needs_video_check:
+    if (completed and needs_video_check) or check_delayed_schedule:
         try:
-            replay, highlights = get_videos(match_id)
+            review = fetch(f"{REVIEWS}/{match_id}/2/miguvideo")
+            new_replay, new_highlights = get_videos(review)
+            if check_delayed_schedule:
+                # The review listing can show a final end time before the schedule catches up.
+                review_end = review.get("endTime") or 0
+                completed = completed or (
+                    review.get("matchStartTime") == kickoff
+                    and kickoff + 90 * 60 * 1000 <= review_end <= now_ms
+                    and bool(new_replay or new_highlights)
+                )
+            if completed:
+                replay = new_replay or (replay if check_delayed_schedule else None)
+                highlights = new_highlights or (highlights if check_delayed_schedule else None)
         except (OSError, KeyError, TypeError, ValueError) as error:
             print(f"Review list unavailable for {match_id}: {error}")
     return {
@@ -119,8 +136,8 @@ def is_full_replay(video):
     return seconds >= 90 * 60
 
 
-def get_videos(match_id):
-    entries = fetch(f"{REVIEWS}/{match_id}/2/miguvideo").get("replayList") or []
+def get_videos(review):
+    entries = review.get("replayList") or []
     if not isinstance(entries, list) or any(not isinstance(entry, dict) for entry in entries):
         raise ValueError("Unexpected Migu review list")
     entries = sorted(entries, key=lambda video: int(video.get("sort") or 0))
