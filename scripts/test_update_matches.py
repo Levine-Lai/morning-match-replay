@@ -33,13 +33,15 @@ class RefreshTests(unittest.TestCase):
             ],
         }
 
-    def refresh(self, now, fixtures, reviews, earlier_error=None):
+    def refresh(self, now, fixtures, reviews, earlier_error=None, pages=None, full_season=False):
+        pages = pages or {}
+
         def source(anchor, direction):
             if direction == "default":
                 return {"20261221": fixtures}
-            if earlier_error:
+            if direction == "up" and earlier_error:
                 raise earlier_error
-            return {}
+            return pages.get((anchor, direction), {})
 
         def review(path):
             match_id = path.split("/")[-3]
@@ -49,7 +51,7 @@ class RefreshTests(unittest.TestCase):
             return {"replayList": videos}
 
         with patch.object(updater, "schedule", side_effect=source), patch.object(updater, "fetch", side_effect=review) as fetch:
-            updater.update(now)
+            updater.update(now, full_season=full_season)
         return updater.previous_snapshot()["matches"], fetch.call_count
 
     def test_live_fixture_appears_after_completion_and_links_arrive_separately(self):
@@ -57,17 +59,21 @@ class RefreshTests(unittest.TestCase):
         for status, now in (("0", self.kickoff - timedelta(minutes=1)), ("1", self.end + timedelta(minutes=1))):
             with self.subTest(status=status):
                 self.fixture["matchStatus"] = status
-                self.assertEqual(self.refresh(now, [self.fixture], {}), ([], 0))
+                matches, calls = self.refresh(now, [self.fixture], {})
+                self.assertEqual(calls, 0)
+                self.assertEqual([match["completed"] for match in matches], [False])
 
         self.fixture["matchStatus"] = "2"
         matches, calls = self.refresh(self.end, [self.fixture], {match_id: []})
         self.assertEqual(calls, 1)
         self.assertEqual([match["id"] for match in matches], [match_id])
+        self.assertTrue(matches[0]["completed"])
         self.assertIsNone(matches[0]["replay"])
         self.assertIsNone(matches[0]["highlights"])
 
         highlight = {"pID": "123", "name": "全场集锦", "duration": "05:14"}
-        matches, _ = self.refresh(self.end + timedelta(minutes=30), [self.fixture], {match_id: [highlight]})
+        partial = {"pID": "124", "name": "全场回放", "duration": "00:57:04"}
+        matches, _ = self.refresh(self.end + timedelta(minutes=30), [self.fixture], {match_id: [highlight, partial]})
         self.assertEqual(matches[0]["highlights"]["id"], "123")
         self.assertIsNone(matches[0]["replay"])
 
@@ -78,9 +84,10 @@ class RefreshTests(unittest.TestCase):
         self.assertNotIn("score", updater.OUTPUT.read_text(encoding="utf-8"))
 
     def test_unavailable_review_and_history_keep_other_links_publishable(self):
-        self.fixture["matchStatus"] = "2"
         match_id = self.fixture["mgdbId"]
         other = self.make_fixture("120000584129")
+        self.refresh(self.kickoff, [self.fixture, other], {})
+        self.fixture["matchStatus"] = "2"
         other["matchStatus"] = "2"
         highlight = {"pID": "789", "name": "全场集锦", "duration": "06:30"}
         unavailable = HTTPError("https://example.com", 404, "Not found", None, None)
@@ -97,3 +104,37 @@ class RefreshTests(unittest.TestCase):
             other["mgdbId"]: unavailable,
         })
         self.assertTrue(all(match["highlights"]["id"] == "789" for match in matches))
+
+    def test_backfill_and_later_refresh_preserve_all_rounds(self):
+        first = self.make_fixture("100")
+        first_kickoff = self.kickoff.replace(month=8, day=21)
+        first.update(
+            matchStatus="2",
+            roundId="1",
+            matchStartTime=int(first_kickoff.timestamp() * 1000),
+            endTime=int((first_kickoff + timedelta(hours=2)).timestamp() * 1000),
+        )
+        final = self.make_fixture("380")
+        final_kickoff = self.kickoff.replace(year=2027, month=5, day=30)
+        final.update(
+            roundId="38",
+            matchStartTime=int(final_kickoff.timestamp() * 1000),
+            endTime=int((final_kickoff + timedelta(hours=2)).timestamp() * 1000),
+        )
+        pages = {
+            ("20261221", "up"): {"20260821": [first]},
+            ("20261221", "down"): {"20270530": [final]},
+        }
+        replay = {"pID": "456", "name": "全场回放", "duration": "02:07:24"}
+        matches, calls = self.refresh(self.kickoff, [self.fixture], {"100": [replay]}, pages=pages, full_season=True)
+        self.assertEqual([match["round"] for match in matches], [38, 16, 1])
+        self.assertEqual(calls, 1)
+        self.assertEqual(matches[-1]["replay"]["id"], "456")
+        self.assertFalse(matches[0]["completed"])
+
+        self.fixture["matchStatus"] = "2"
+        matches, calls = self.refresh(self.end, [self.fixture], {self.fixture["mgdbId"]: [replay]})
+        self.assertEqual([match["round"] for match in matches], [38, 16, 1])
+        self.assertEqual(calls, 1)
+        self.assertTrue(matches[1]["completed"])
+        self.assertEqual(matches[-1]["replay"]["id"], "456")

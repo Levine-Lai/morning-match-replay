@@ -105,7 +105,8 @@ function fixture(match) {
   kickoff.dateTime = match.kickoff;
   const pairing = node("div", "pairing");
   pairing.append(teamBadge(match.home), node("span", "versus", "vs"), teamBadge(match.away));
-  line.append(kickoff, pairing, actions(match));
+  line.append(kickoff, pairing);
+  if (hasFinished(match)) line.append(actions(match));
   return line;
 }
 
@@ -137,19 +138,38 @@ function roundKey(match) {
   return `${match.season}-${match.round}`;
 }
 
+function hasFinished(match) {
+  return match.completed !== false;
+}
+
+function upcomingSection(matches, collapsed) {
+  const ordered = [...matches].reverse();
+  if (collapsed) {
+    const details = node("details", "fixtures upcoming");
+    details.append(node("summary", "upcoming-title", `待完赛 · ${matches.length} 场`), dateGroups(ordered));
+    return details;
+  }
+  const section = node("section", "fixtures upcoming");
+  section.append(node("h2", "section-title", "本轮赛程"), dateGroups(ordered));
+  return section;
+}
+
 function show(matches) {
   const query = filter.value.trim().toLowerCase();
   const filtered = matches.filter(match => roundKey(match) === rounds.value && searchable(match).includes(query));
-  const spotlight = query ? null : filtered.shift();
+  const finished = filtered.filter(hasFinished);
+  const upcoming = filtered.filter(match => !hasFinished(match));
+  const spotlight = query ? null : finished.shift();
   featured.replaceChildren(...(spotlight ? [hero(spotlight)] : []));
   matchList.replaceChildren();
-  status.hidden = Boolean(spotlight || filtered.length);
-  status.textContent = status.hidden ? "" : "没有找到符合条件的比赛。";
-  if (filtered.length) {
+  status.hidden = Boolean(filtered.length);
+  status.textContent = status.hidden ? "" : (query ? "没有找到符合条件的比赛。" : "本轮暂无赛程。");
+  if (finished.length) {
     const section = node("section", "fixtures");
-    section.append(node("h2", "section-title", query ? "搜索结果" : "本轮其他比赛"), dateGroups(filtered));
+    section.append(node("h2", "section-title", query ? "搜索结果" : "本轮其他比赛"), dateGroups(finished));
     matchList.append(section);
   }
+  if (upcoming.length) matchList.append(upcomingSection(upcoming, Boolean(spotlight || finished.length) && !query));
 }
 
 function initialize() {
@@ -164,12 +184,17 @@ function initialize() {
     status.hidden = false;
     return;
   }
-  const crossesSeason = new Set(snapshot.matches.map(match => match.season)).size > 1;
-  const keys = new Map(snapshot.matches.map(match => [roundKey(match), match]));
-  for (const [key, match] of keys) {
-    const label = `${crossesSeason ? match.season + " " : ""}第 ${match.round} 轮`;
-    rounds.add(new Option(label, key));
+  const seasons = [...new Set(snapshot.matches.map(match => match.season))].sort().reverse();
+  for (const season of seasons) {
+    const group = document.createElement("optgroup");
+    group.label = `${season} 赛季`;
+    for (let round = 1; round <= 38; round++) {
+      group.append(new Option(`第 ${round} 轮`, roundKey({ season, round })));
+    }
+    rounds.append(group);
   }
+  const latest = snapshot.matches.find(hasFinished) || snapshot.matches.at(-1);
+  rounds.value = roundKey(latest);
   controls.hidden = false;
   const render = () => show(snapshot.matches);
   filter.addEventListener("input", render);

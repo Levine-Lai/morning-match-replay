@@ -4,8 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      full_season:
+        description: Refresh all schedule pages for the active season
+        type: boolean
+        default: false
   schedule:
     - cron: '7,37 * * * *'
+    - cron: '17 20 * * 1'
 
 concurrency:
   group: github-pages
@@ -27,12 +33,18 @@ jobs:
         id: snapshot
         env:
           EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          FULL_SEASON: ${{ inputs.full_season }}
         run: |
           if [ "$EVENT" = push ]; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          python3 scripts/update_matches.py
+          if [ "$FULL_SEASON" = true ] || [ "$CRON" = '17 20 * * 1' ]; then
+            python3 scripts/update_matches.py --full-season
+          else
+            python3 scripts/update_matches.py
+          fi
           if ! git diff --quiet -- site/matches.js; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
