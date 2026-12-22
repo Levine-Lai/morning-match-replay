@@ -1,0 +1,25 @@
+.sport-live-page .right-tab-body,
+.sport-live-page .match-review,
+.mg-play-point-layer,
+.mg-play-point-tooltip,
+.mg-play-point-highlight-btn {
+  display: none !important;
+}
+
+[data-migu-round] .sport-live-page .right-title,
+[data-migu-round] .sport-live-page .recommend-bar,
+[data-migu-round] .sport-live-page .recommend-countdown {
+  display: none !important;
+}
+
+/* Keep the official playback controls and dialogs above the initial video frame. */
+[data-migu-round] #sport-live video:not([data-round-playing]) {
+  visibility: hidden !important;
+}
+
+#morning-round-progress {
+  margin: 0;
+  padding: 16px;
+  color: #fff;
+  font: 600 14px/1.5 system-ui, sans-serif;
+}

@@ -79,6 +79,9 @@ h1 { margin: 0; font-size: var(--display); line-height: 1.13; letter-spacing: -.
 .hero .action:focus-visible { outline-color: var(--lime); }
 .pending { color: var(--muted); font-size: var(--small); }
 .hero .pending { color: var(--field-ink); }
+.round-playback { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 16px; }
+.round-playback .action { cursor: pointer; background: var(--green); border-color: var(--green); color: var(--surface); }
+.round-playback .action:hover { background: var(--field); }
 
 .fixtures { margin-top: 28px; }
 .section-title { margin: 0 0 16px; font-size: var(--heading); line-height: 1.3; }
@@ -110,6 +113,7 @@ h1 { margin: 0; font-size: var(--display); line-height: 1.13; letter-spacing: -.
   .header-inner { min-height: 59px; }
   .page-heading { display: grid; grid-template-columns: minmax(0, 1fr); align-items: initial; gap: 17px; margin-block: 24px 16px; }
   .league-label { margin-bottom: 5px; }
+  .round-playback { margin-bottom: 12px; }
   .filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .search input { width: 100%; min-width: 0; }
   .hero { grid-template-columns: minmax(0, 1fr); }

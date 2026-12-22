@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "咪咕比赛页防剧透",
+  "version": "1.1.0",
+  "description": "隐藏咪咕比赛页的剧透内容，支持次日看球整轮连播。",
+  "content_scripts": [
+    {
+      "matches": ["https://www.miguvideo.com/p/live/*"],
+      "css": ["hide-spoilers.css"],
+      "js": ["round-playlist.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://levine-lai.github.io/morning-match-replay/*"],
+      "js": ["enable-playback.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

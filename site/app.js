@@ -7,6 +7,9 @@ const status = document.querySelector("#status");
 const filter = document.querySelector("#teams");
 const rounds = document.querySelector("#round");
 const controls = document.querySelector("#filters");
+const roundPlayback = document.querySelector("#round-playback");
+const playRound = document.querySelector("#play-round");
+const playbackStatus = document.querySelector("#round-playback-status");
 const actionsTemplate = document.querySelector("#action-template");
 const teamTemplate = document.querySelector("#team-template");
 const beijing = { timeZone: "Asia/Shanghai" };
@@ -142,6 +145,30 @@ function hasFinished(match) {
   return match.completed !== false;
 }
 
+function buildRoundQueue(matches) {
+  if (matches.length !== 10) return [];
+  const clips = matches.map(match => {
+    const video = match.highlights;
+    if (!hasFinished(match) || !video || !/^\d{1,2}:\d{2}$/.test(video.duration)) return null;
+    const [minutes, seconds] = video.duration.split(":").map(Number);
+    return { match, video, duration: minutes * 60 + seconds };
+  });
+  if (clips.some(clip => !clip || clip.duration < 30 || clip.duration > 3600)) return [];
+  return clips.sort((first, second) =>
+    first.match.kickoff.localeCompare(second.match.kickoff) || first.match.id.localeCompare(second.match.id));
+}
+
+function openRound(queue) {
+  if (document.documentElement.dataset.miguRoundPlayback !== "1") {
+    playbackStatus.textContent = "请在已启用最新版「咪咕比赛页防剧透」的 Edge 中打开。";
+    return;
+  }
+  const url = miguLink(queue[0].match, queue[0].video);
+  const clips = queue.map(({ match, video, duration }) => `${match.id}.${video.id}.${duration}`);
+  url.hash = new URLSearchParams({ morningRound: clips.join(","), position: "0" });
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
 function upcomingSection(matches, collapsed) {
   const ordered = [...matches].reverse();
   if (collapsed) {
@@ -156,7 +183,12 @@ function upcomingSection(matches, collapsed) {
 
 function show(matches) {
   const query = filter.value.trim().toLowerCase();
-  const filtered = matches.filter(match => roundKey(match) === rounds.value && searchable(match).includes(query));
+  const selectedRound = matches.filter(match => roundKey(match) === rounds.value);
+  const queue = buildRoundQueue(selectedRound);
+  roundPlayback.hidden = !queue.length;
+  playbackStatus.textContent = "";
+  playRound.onclick = queue.length ? () => openRound(queue) : null;
+  const filtered = selectedRound.filter(match => searchable(match).includes(query));
   const finished = filtered.filter(hasFinished);
   const upcoming = filtered.filter(match => !hasFinished(match));
   const spotlight = query ? null : finished.shift();
