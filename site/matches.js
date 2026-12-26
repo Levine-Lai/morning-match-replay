@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-27T03:22:40+08:00",
+  "updatedAt": "2026-12-27T06:58:43+08:00",
   "matches": [
     {
       "id": "120000583912",
@@ -3627,7 +3627,7 @@ window.matchSnapshot = {
       "season": "2026/2027",
       "round": 17,
       "kickoff": "2026-12-27T04:00+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "纽卡斯尔联",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2026/11/22/160000040162104dbd1f.png"
@@ -3636,8 +3636,14 @@ window.matchSnapshot = {
         "name": "曼城",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/5/15/16000004016610431d83.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970811390",
+        "duration": "02:03:28"
+      },
+      "highlights": {
+        "id": "970811327",
+        "duration": "04:28"
+      }
     },
     {
       "id": "120000584117",
