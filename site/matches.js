@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-22T10:12:26+08:00",
+  "updatedAt": "2026-12-26T22:50:31+08:00",
   "matches": [
     {
       "id": "120000583912",
@@ -3729,7 +3729,7 @@ window.matchSnapshot = {
       "season": "2026/2027",
       "round": 17,
       "kickoff": "2026-12-26T20:30+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "阿斯顿维拉",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2024/8/14/16000004017010402181.png"
@@ -3738,8 +3738,14 @@ window.matchSnapshot = {
         "name": "利兹联",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/9/16000005920010440299.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970798870",
+        "duration": "01:56:03"
+      },
+      "highlights": {
+        "id": "970798754",
+        "duration": "04:46"
+      }
     },
     {
       "id": "120000584128",
