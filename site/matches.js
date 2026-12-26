@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-26T22:50:31+08:00",
+  "updatedAt": "2026-12-27T03:22:40+08:00",
   "matches": [
     {
       "id": "120000583912",
@@ -3661,7 +3661,7 @@ window.matchSnapshot = {
       "season": "2026/2027",
       "round": 17,
       "kickoff": "2026-12-26T23:00+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "埃弗顿",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040159104a2baa.png"
@@ -3670,15 +3670,21 @@ window.matchSnapshot = {
         "name": "桑德兰",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/9/16000005943210482e59.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970804915",
+        "duration": "01:57:28"
+      },
+      "highlights": {
+        "id": "970805389",
+        "duration": "03:44"
+      }
     },
     {
       "id": "120000584118",
       "season": "2026/2027",
       "round": 17,
       "kickoff": "2026-12-26T23:00+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "富勒姆",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/6/16/160000044877104b5fe9.png"
@@ -3687,15 +3693,21 @@ window.matchSnapshot = {
         "name": "布莱顿",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040148104c9fdc.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970804848",
+        "duration": "01:59:28"
+      },
+      "highlights": {
+        "id": "970807188",
+        "duration": "06:14"
+      }
     },
     {
       "id": "120000584116",
       "season": "2026/2027",
       "round": 17,
       "kickoff": "2026-12-26T23:00+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "伊普斯维奇",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/7/12/160000045063104595ee.png"
@@ -3704,15 +3716,21 @@ window.matchSnapshot = {
         "name": "布伦特福德",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/1600000401551041e1d8.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970804905",
+        "duration": "02:00:21"
+      },
+      "highlights": {
+        "id": "970804368",
+        "duration": "02:19"
+      }
     },
     {
       "id": "120000584113",
       "season": "2026/2027",
       "round": 17,
       "kickoff": "2026-12-26T23:00+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "托特纳姆热刺",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/25/160000040154104eae8a.png"
@@ -3721,8 +3739,14 @@ window.matchSnapshot = {
         "name": "伯恩茅斯",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/6/16/16000004487810440a3a.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970805323",
+        "duration": "02:37:50"
+      },
+      "highlights": {
+        "id": "970804581",
+        "duration": "04:18"
+      }
     },
     {
       "id": "120000584122",
