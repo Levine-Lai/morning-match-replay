@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-27T10:26:28+08:00",
+  "updatedAt": "2026-12-28T00:31:36+08:00",
   "matches": [
     {
       "id": "120000583912",
@@ -3610,7 +3610,7 @@ window.matchSnapshot = {
       "season": "2026/2027",
       "round": 17,
       "kickoff": "2026-12-27T22:00+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "考文垂",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/9/1600000590041046deb7.png"
@@ -3619,8 +3619,14 @@ window.matchSnapshot = {
         "name": "切尔西",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/5/15/160000040143104552dd.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970834131",
+        "duration": "02:41:06"
+      },
+      "highlights": {
+        "id": "970833980",
+        "duration": "05:24"
+      }
     },
     {
       "id": "120000584114",
@@ -3757,7 +3763,7 @@ window.matchSnapshot = {
       },
       "highlights": {
         "id": "970804581",
-        "duration": "04:18"
+        "duration": "04:23"
       }
     },
     {
