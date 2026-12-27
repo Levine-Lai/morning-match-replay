@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-27T08:56:15+08:00",
+  "updatedAt": "2026-12-27T10:26:28+08:00",
   "matches": [
     {
       "id": "120000583912",
@@ -3637,8 +3637,8 @@ window.matchSnapshot = {
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/5/15/16000004016610431d83.png"
       },
       "replay": {
-        "id": "970811390",
-        "duration": "02:03:28"
+        "id": "970811487",
+        "duration": "02:40:25"
       },
       "highlights": {
         "id": "970811327",
