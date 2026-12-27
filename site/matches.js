@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-27T06:58:43+08:00",
+  "updatedAt": "2026-12-27T08:56:15+08:00",
   "matches": [
     {
       "id": "120000583912",
@@ -3650,7 +3650,7 @@ window.matchSnapshot = {
       "season": "2026/2027",
       "round": 17,
       "kickoff": "2026-12-27T01:30+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "赫尔城",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/9/160000059166104038e3.png"
@@ -3659,8 +3659,14 @@ window.matchSnapshot = {
         "name": "利物浦",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2024/8/17/160000040178104a6f43.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970808507",
+        "duration": "02:35:55"
+      },
+      "highlights": {
+        "id": "970808452",
+        "duration": "04:24"
+      }
     },
     {
       "id": "120000584119",
@@ -3727,8 +3733,8 @@ window.matchSnapshot = {
         "duration": "02:00:21"
       },
       "highlights": {
-        "id": "970804368",
-        "duration": "02:19"
+        "id": "970805043",
+        "duration": "03:42"
       }
     },
     {
