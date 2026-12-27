@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-28T00:31:36+08:00",
+  "updatedAt": "2026-12-28T04:56:38+08:00",
   "matches": [
     {
       "id": "120000583912",
@@ -3593,7 +3593,7 @@ window.matchSnapshot = {
       "season": "2026/2027",
       "round": 17,
       "kickoff": "2026-12-28T00:30+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "曼联",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040144104cf82f.png"
@@ -3602,8 +3602,14 @@ window.matchSnapshot = {
         "name": "诺丁汉森林",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2023/9/19/16000004487910473f9a.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970836853",
+        "duration": "02:37:11"
+      },
+      "highlights": {
+        "id": "970837214",
+        "duration": "04:53"
+      }
     },
     {
       "id": "120000584121",
