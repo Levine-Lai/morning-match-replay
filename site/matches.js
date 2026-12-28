@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-28T08:30:21+08:00",
+  "updatedAt": "2026-12-28T08:32:12+08:00",
   "matches": [
     {
       "id": "120000583912",
@@ -3585,8 +3585,14 @@ window.matchSnapshot = {
         "name": "阿森纳",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040152104d3695.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970839156",
+        "duration": "02:32:19"
+      },
+      "highlights": {
+        "id": "970838929",
+        "duration": "04:35"
+      }
     },
     {
       "id": "120000584115",
