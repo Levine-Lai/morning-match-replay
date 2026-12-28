@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-28T04:56:38+08:00",
+  "updatedAt": "2026-12-28T08:30:21+08:00",
   "matches": [
     {
       "id": "120000583912",
@@ -3576,7 +3576,7 @@ window.matchSnapshot = {
       "season": "2026/2027",
       "round": 17,
       "kickoff": "2026-12-28T03:00+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "水晶宫",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040160104ccb54.png"
