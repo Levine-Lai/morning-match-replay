@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-29T11:01:56+08:00",
+  "updatedAt": "2026-12-30T07:25:28+08:00",
   "matches": [
     {
       "id": "120000583912",
@@ -3525,7 +3525,7 @@ window.matchSnapshot = {
       "season": "2026/2027",
       "round": 18,
       "kickoff": "2026-12-30T04:15+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "埃弗顿",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040159104a2baa.png"
@@ -3534,15 +3534,21 @@ window.matchSnapshot = {
         "name": "曼城",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/5/15/16000004016610431d83.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970903213",
+        "duration": "02:37:49"
+      },
+      "highlights": {
+        "id": "970903041",
+        "duration": "03:25"
+      }
     },
     {
       "id": "120000584107",
       "season": "2026/2027",
       "round": 18,
       "kickoff": "2026-12-30T03:30+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "赫尔城",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/9/160000059166104038e3.png"
@@ -3551,15 +3557,21 @@ window.matchSnapshot = {
         "name": "利兹联",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/9/16000005920010440299.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970902384",
+        "duration": "02:04:27"
+      },
+      "highlights": {
+        "id": "970902131",
+        "duration": "06:56"
+      }
     },
     {
       "id": "120000584103",
       "season": "2026/2027",
       "round": 18,
       "kickoff": "2026-12-30T03:30+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "托特纳姆热刺",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/25/160000040154104eae8a.png"
@@ -3568,8 +3580,14 @@ window.matchSnapshot = {
         "name": "布莱顿",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040148104c9fdc.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970902631",
+        "duration": "02:30:41"
+      },
+      "highlights": {
+        "id": "970902301",
+        "duration": "04:03"
+      }
     },
     {
       "id": "120000584120",
