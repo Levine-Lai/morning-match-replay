@@ -1,5 +1,5 @@
 window.matchSnapshot = {
-  "updatedAt": "2026-12-30T07:25:28+08:00",
+  "updatedAt": "2026-12-31T07:50:22+08:00",
   "matches": [
     {
       "id": "120000583912",
@@ -3406,7 +3406,7 @@ window.matchSnapshot = {
       "season": "2026/2027",
       "round": 18,
       "kickoff": "2026-12-31T04:15+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "阿斯顿维拉",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2024/8/14/16000004017010402181.png"
@@ -3415,15 +3415,21 @@ window.matchSnapshot = {
         "name": "利物浦",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2024/8/17/160000040178104a6f43.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970942745",
+        "duration": "02:45:46"
+      },
+      "highlights": {
+        "id": "970941491",
+        "duration": "09:08"
+      }
     },
     {
       "id": "120000584106",
       "season": "2026/2027",
       "round": 18,
       "kickoff": "2026-12-31T04:15+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "伊普斯维奇",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/7/12/160000045063104595ee.png"
@@ -3432,15 +3438,21 @@ window.matchSnapshot = {
         "name": "切尔西",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/5/15/160000040143104552dd.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970942209",
+        "duration": "02:32:17"
+      },
+      "highlights": {
+        "id": "970941090",
+        "duration": "05:55"
+      }
     },
     {
       "id": "120000584111",
       "season": "2026/2027",
       "round": 18,
       "kickoff": "2026-12-31T03:30+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "考文垂",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/9/1600000590041046deb7.png"
@@ -3449,15 +3461,21 @@ window.matchSnapshot = {
         "name": "布伦特福德",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/1600000401551041e1d8.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970942409",
+        "duration": "02:00:19"
+      },
+      "highlights": {
+        "id": "970941828",
+        "duration": "05:50"
+      }
     },
     {
       "id": "120000584110",
       "season": "2026/2027",
       "round": 18,
       "kickoff": "2026-12-31T03:30+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "水晶宫",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040160104ccb54.png"
@@ -3466,15 +3484,21 @@ window.matchSnapshot = {
         "name": "伯恩茅斯",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/6/16/16000004487810440a3a.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970940087",
+        "duration": "02:14:58"
+      },
+      "highlights": {
+        "id": "970939699",
+        "duration": "05:44"
+      }
     },
     {
       "id": "120000584108",
       "season": "2026/2027",
       "round": 18,
       "kickoff": "2026-12-31T03:30+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "富勒姆",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/6/16/160000044877104b5fe9.png"
@@ -3483,15 +3507,21 @@ window.matchSnapshot = {
         "name": "阿森纳",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040152104d3695.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970941941",
+        "duration": "02:33:24"
+      },
+      "highlights": {
+        "id": "970940472",
+        "duration": "05:22"
+      }
     },
     {
       "id": "120000584105",
       "season": "2026/2027",
       "round": 18,
       "kickoff": "2026-12-31T03:30+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "曼联",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2022/1/25/160000040144104cf82f.png"
@@ -3500,15 +3530,21 @@ window.matchSnapshot = {
         "name": "桑德兰",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2025/1/9/16000005943210482e59.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970939997",
+        "duration": "02:34:55"
+      },
+      "highlights": {
+        "id": "970939083",
+        "duration": "05:32"
+      }
     },
     {
       "id": "120000584104",
       "season": "2026/2027",
       "round": 18,
       "kickoff": "2026-12-31T03:30+08:00",
-      "completed": false,
+      "completed": true,
       "home": {
         "name": "纽卡斯尔联",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2026/11/22/160000040162104dbd1f.png"
@@ -3517,8 +3553,14 @@ window.matchSnapshot = {
         "name": "诺丁汉森林",
         "crest": "https://img.cmvideo.cn/sports/uploadImages/2023/9/19/16000004487910473f9a.png"
       },
-      "replay": null,
-      "highlights": null
+      "replay": {
+        "id": "970939582",
+        "duration": "02:04:43"
+      },
+      "highlights": {
+        "id": "970939966",
+        "duration": "04:42"
+      }
     },
     {
       "id": "120000584109",
